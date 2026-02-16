@@ -1,0 +1,120 @@
+* {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+}
+
+.pixel-text {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.5;
+}
+
+.pixel-character {
+    box-shadow: 
+        -4px 0 0 0 rgba(0,0,0,0.2),
+        4px 0 0 0 rgba(0,0,0,0.2),
+        0 -4px 0 0 rgba(0,0,0,0.2),
+        0 4px 0 0 rgba(0,0,0,0.2);
+    image-rendering: pixelated;
+}
+
+.pixel-border {
+    box-shadow: 
+        4px 4px 0 0 rgba(0,0,0,0.5),
+        -4px -4px 0 0 rgba(255,255,255,0.1),
+        inset 4px 4px 0 0 rgba(255,255,255,0.2),
+        inset -4px -4px 0 0 rgba(0,0,0,0.3);
+}
+
+.npc {
+    transition: transform 0.2s;
+    z-index: 10;
+}
+
+.npc:hover {
+    transform: translateY(-8px);
+}
+
+.npc::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.npc:hover::before {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.5;
+}
+
+/* Walking Animation */
+@keyframes walk {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.walking .pixel-character {
+    animation: walk 0.3s infinite;
+}
+
+/* Floating animation for NPCs */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.npc .pixel-character {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Star twinkling */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.star {
+    position: absolute;
+    background: white;
+    width: 2px;
+    height: 2px;
+    animation: twinkle 2s infinite;
+}
+
+/* Dialog typing effect */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.typing-effect {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(40, end);
+}
+
+/* Retro scanline effect */
+.scanlines {
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.3;
+}

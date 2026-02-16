@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Our Project Team!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white overflow-hidden">
+    <!-- Game Container -->
+    <div id="game-container" class="relative w-full h-screen bg-slate-800">
+        
+        <!-- Background Layers -->
+        <div class="absolute inset-0 bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900"></div>
+        
+        <!-- Stars -->
+        <div id="stars" class="absolute inset-0"></div>
+        
+        <!-- Ground -->
+        <div class="absolute bottom-0 w-full h-32 bg-green-700 border-t-4 border-green-600 pixel-border"></div>
+        
+        <!-- World Container (moves with camera) -->
+        <div id="world" class="absolute inset-0">
+            
+            <!-- NPCs - Positioned with fixed pixel values to prevent overlap -->
+            <!-- Scripter - Godot -->
+            <div class="npc absolute bottom-32 cursor-pointer hover:scale-110 transition-transform" style="left: 200px;" data-role="scripter">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-20 bg-blue-500 pixel-character relative">
+                        <div class="absolute top-2 left-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute top-2 right-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-white"></div>
+                    </div>
+                    <div class="mt-2 bg-black bg-opacity-70 px-2 py-1 rounded pixel-text text-xs text-blue-300">СКРИПТЕР</div>
+                    <div class="mt-1 bg-blue-600 px-2 py-1 rounded pixel-text text-[10px]">Сурик</div>
+                </div>
+            </div>
+
+            <!-- 3D Modeler - Blender -->
+            <div class="npc absolute bottom-32 cursor-pointer hover:scale-110 transition-transform" style="left: 550px;" data-role="modeler">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-20 bg-orange-500 pixel-character relative">
+                        <div class="absolute top-2 left-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute top-2 right-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-6 h-3 bg-white"></div>
+                        <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 w-12 h-2 bg-orange-300"></div>
+                    </div>
+                    <div class="mt-2 bg-black bg-opacity-70 px-2 py-1 rounded pixel-text text-xs text-orange-300">3Д МОДЕЛЬЕР</div>
+                    <div class="mt-1 bg-orange-600 px-2 py-1 rounded pixel-text text-[10px]">Дархан</div>
+                </div>
+            </div>
+
+            <!-- Presenter - PowerPoint -->
+            <div class="npc absolute bottom-32 cursor-pointer hover:scale-110 transition-transform" style="left: 900px;" data-role="presenter">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-20 bg-red-500 pixel-character relative">
+                        <div class="absolute top-2 left-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute top-2 right-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-white"></div>
+                        <div class="absolute -right-2 top-4 w-4 h-8 bg-red-400"></div>
+                    </div>
+                    <div class="mt-2 bg-black bg-opacity-70 px-2 py-1 rounded pixel-text text-xs text-red-300">ПРЕЗЕНТЕР</div>
+                    <div class="mt-1 bg-red-600 px-2 py-1 rounded pixel-text text-[10px]">Ерасыл</div>
+                </div>
+            </div>
+
+            <!-- Idear - WhatsApp -->
+            <div class="npc absolute bottom-32 cursor-pointer hover:scale-110 transition-transform" style="left: 1250px;" data-role="idear">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-20 bg-green-500 pixel-character relative">
+                        <div class="absolute top-2 left-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute top-2 right-2 w-3 h-3 bg-white"></div>
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-white"></div>
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-green-400 rounded-full flex items-center justify-center text-white text-xs font-bold">💡</div>
+                    </div>
+                    <div class="mt-2 bg-black bg-opacity-70 px-2 py-1 rounded pixel-text text-xs text-green-300">ИДЕЕВЕЦ</div>
+                    <div class="mt-1 bg-green-600 px-2 py-1 rounded pixel-text text-[10px]">Батырхан ой Батыржан</div>
+                </div>
+            </div>
+
+            <!-- Player -->
+            <div id="player" class="absolute bottom-32 left-20 w-12 h-16 z-20">
+                <div class="w-full h-full bg-yellow-400 pixel-character relative">
+                    <div class="absolute top-2 left-2 w-3 h-3 bg-black"></div>
+                    <div class="absolute top-2 right-2 w-3 h-3 bg-black"></div>
+                    <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 w-6 h-2 bg-black"></div>
+                </div>
+                <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-70 px-2 py-1 rounded pixel-text text-[10px] whitespace-nowrap">ТЫ</div>
+            </div>
+
+        </div>
+
+        <!-- UI Overlay -->
+        <div class="absolute top-4 left-4 bg-black bg-opacity-80 p-4 rounded border-2 border-white pixel-border">
+            <h1 class="pixel-text text-sm md:text-base text-yellow-300 mb-2">Встречай команду нашего проекта!</h1>
+            <!-- Desktop Instructions -->
+            <div class="hidden md:block">
+                <p class="pixel-text text-[10px] text-gray-300">Нажми на <span class="text-yellow-400">A</span> / <span class="text-yellow-400">D</span> для передвижения</p>
+                <p class="pixel-text text-[10px] text-gray-300">Нажми на <span class="text-yellow-400">ПРОБЕЛ</span> or <span class="text-yellow-400">КЛИКНИ НА</span> НПС для разговора</p>
+            </div>
+            <!-- Mobile Instructions -->
+            <div class="md:hidden">
+                <p class="pixel-text text-[10px] text-gray-300">Нажми <span class="text-yellow-400">← →</span> для передвижения</p>
+                <p class="pixel-text text-[10px] text-gray-300">Нажми <span class="text-yellow-400">на НПС</span> для разговора (подойди к ним!)</p>
+            </div>
+        </div>
+
+        <!-- Controls for Mobile -->
+        <div class="absolute bottom-4 right-4 flex gap-2 md:hidden">
+            <button id="btn-left" class="w-16 h-16 bg-white bg-opacity-20 rounded-lg border-2 border-white active:bg-opacity-40 flex items-center justify-center">
+                <i data-lucide="arrow-left" class="w-8 h-8"></i>
+            </button>
+            <button id="btn-right" class="w-16 h-16 bg-white bg-opacity-20 rounded-lg border-2 border-white active:bg-opacity-40 flex items-center justify-center">
+                <i data-lucide="arrow-right" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Dialog Modal -->
+        <div id="dialog-modal" class="hidden absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
+            <div class="bg-slate-800 border-4 border-white p-6 rounded max-w-lg w-full pixel-border relative">
+                <button id="close-dialog" class="absolute top-2 right-2 text-white hover:text-red-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <div id="dialog-content" class="pixel-text text-sm leading-relaxed">
+                    <!-- Content injected by JS -->
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button id="dialog-ok" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded pixel-text text-xs border-2 border-blue-400">OK</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
